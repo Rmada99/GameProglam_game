@@ -3,6 +3,12 @@ using UnityEngine;
 public class PlayerMove : MonoBehaviour
 {
     [SerializeField] private float _scalar = 0.01f;
+    [SerializeField] private Vector3 _defaultRotation=Vector3.zero;
+
+    private void Start()
+    {
+        transform.rotation = Quaternion.Euler(_defaultRotation);
+    }
 
     private void Update()
     {
@@ -35,7 +41,7 @@ public class PlayerMove : MonoBehaviour
         {
             position.z -= _scalar;
         }
-
+        rotation.z= 0;
         transform.position = position;
         transform.rotation = rotation;
     }
